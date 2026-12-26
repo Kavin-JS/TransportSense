@@ -1,8 +1,53 @@
-# TransportSense — Complete Project Explanation & Speaker Notes
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/hero.svg">
+    <img src=".github/readme/light/hero.svg" alt="TransportSense: City transport emissions, modelled in Haskell." width="100%">
+  </picture>
+</p>
 
----
+Haskell engine and web dashboard for city transport emissions. This page is the full project explanation, with speaker notes and viva answers.
 
-## 📁 1. Project Structure Overview
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/stats.svg">
+    <img src=".github/readme/light/stats.svg" alt="50 cities; 41 countries; 4,000 transport records; 18 Haskell modules" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/card-1.svg">
+    <img src=".github/readme/light/card-1.svg" alt="Emission engine: Per-record CO₂, NOx and PM10 maths, aggregated by city and year." width="49%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/card-2.svg">
+    <img src=".github/readme/light/card-2.svg" alt="Policy scenarios: Rail push, EV transition, active mobility, bus rapid transit, zero-car city." width="49%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/card-3.svg">
+    <img src=".github/readme/light/card-3.svg" alt="Forecasting: Least-squares regression written from scratch, in Haskell and JavaScript." width="49%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/card-4.svg">
+    <img src=".github/readme/light/card-4.svg" alt="Web dashboard: Eight pages of charts, a calculator, data import and a chatbot." width="49%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/flow.svg">
+    <img src=".github/readme/light/flow.svg" alt="From dataset to dashboard: CSV, then Preprocess, then Calculate, then Aggregate, then JSON, then Dashboard" width="100%">
+  </picture>
+</p>
+
+<a id="-1-project-structure-overview"></a>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-01.svg">
+    <img src=".github/readme/light/h-01.svg" alt="1. Project Structure Overview" width="100%">
+  </picture>
+</p>
 
 ```
 Traffic_Emission/
@@ -83,28 +128,33 @@ Traffic_Emission/
 └── .gitattributes               ← Git line-ending config
 ```
 
----
+<a id="-2-what-every-file--folder-does-one-by-one"></a>
 
-## 📂 2. What Every File & Folder Does (One by One)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-02.svg">
+    <img src=".github/readme/light/h-02.svg" alt="2. What Every File &amp; Folder Does (One by One)" width="100%">
+  </picture>
+</p>
 
 ### Root-Level Files
 
 | File | What It Does |
 |------|-------------|
-| [transport-emissions.cabal](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/transport-emissions.cabal) | The **build configuration** for the entire Haskell project. Lists all 18 source modules, the CLI executable, the csvtojson executable, and the test suite. Specifies dependencies like [base](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/scotty-web/static/dashboard.html#1121-1130), `directory`, `containers`. |
-| [Dockerfile](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/Dockerfile) | Defines how to **containerize** the app for deployment. Uses `nginx:alpine` base image, copies the `static/` files into nginx's serving directory, and dynamically injects the `PORT` env variable at runtime. |
-| [README.md](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/README.md) | Project documentation — explains features, tech stack, setup instructions, and deployment. |
-| [LICENSE](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/LICENSE) | MIT License file. |
-| [.gitattributes](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/.gitattributes) | Configures Git to handle line endings consistently (`* text=auto`). |
-| [.gitignore](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/.gitignore) | Tells Git which files to ignore (build artifacts, `.stack-work`, etc.). |
-| [test.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/test.hs) | A quick standalone test script. |
-| [package-lock.json](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/package-lock.json) | npm lock file (for any Node.js tooling). |
+| [transport-emissions.cabal](transport-emissions.cabal) | The **build configuration** for the entire Haskell project. Lists all 18 source modules, the CLI executable, the csvtojson executable, and the test suite. Specifies dependencies like [base](scotty-web/static/dashboard.html#1121-1130), `directory`, `containers`. |
+| [Dockerfile](Dockerfile) | Defines how to **containerize** the app for deployment. Uses `nginx:alpine` base image, copies the `static/` files into nginx's serving directory, and dynamically injects the `PORT` env variable at runtime. |
+| [README.md](README.md) | Project documentation — explains features, tech stack, setup instructions, and deployment. |
+| [LICENSE](LICENSE) | MIT License file. |
+| [.gitattributes](.gitattributes) | Configures Git to handle line endings consistently (`* text=auto`). |
+| [.gitignore](.gitignore) | Tells Git which files to ignore (build artifacts, `.stack-work`, etc.). |
+| [test.hs](test.hs) | A quick standalone test script. |
+| [package-lock.json](package-lock.json) | npm lock file (for any Node.js tooling). |
 
 ---
 
 ### `src/` — The 18 Haskell Backend Modules (Core Library)
 
-#### 1. [Types.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/Types.hs) — Data Type Definitions
+#### 1. [Types.hs](src/Types.hs) — Data Type Definitions
 - Defines **ALL** the core data types using Haskell's **Algebraic Data Types (ADTs)**:
   - `TransportMode` — An **enum** with 7 modes: `Car | Motorcycle | ElectricCar | Bus | Rail | Walk | Bicycle`
   - `TransportRecord` — A **record type** with 13 fields (city, country, continent, population, year, mode, modal share, trip km, daily trips, emission factors for CO2/NOx/PM10, energy intensity)
@@ -119,7 +169,7 @@ Traffic_Emission/
 - Also provides helper functions: `parseModeStr`, `modeLabel`, `isLowCarbon`
 - **FP Concepts Used**: ADTs, pattern matching, deriving (Show, Eq, Ord, Enum, Bounded)
 
-#### 2. [Utils.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/Utils.hs) — Shared Utility Functions
+#### 2. [Utils.hs](src/Utils.hs) — Shared Utility Functions
 - `safeDiv` — Division that returns 0 when dividing by 0 (prevents crashes)
 - `roundTo` — Rounds a Double to N decimal places
 - `groupByKey` — Groups a list by a key function using **higher-order functions (HOFs)**
@@ -131,14 +181,14 @@ Traffic_Emission/
 - `ciEq` — Case-insensitive string comparison
 - **FP Concepts**: Higher-order functions, `foldr`, immutability
 
-#### 3. [DatasetLoader.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/DatasetLoader.hs) — CSV Parser
+#### 3. [DatasetLoader.hs](src/DatasetLoader.hs) — CSV Parser
 - `loadDataset :: FilePath -> IO [TransportRecord]` — Reads a CSV file from disk, parses it into records
 - `loadDatasetFromString :: String -> [TransportRecord]` — Parses CSV **from a string** (for testing/web use)
 - `parseRecord :: String -> Maybe TransportRecord` — Parses a **single CSV line** using pattern matching on the split result. Returns `Maybe` (either `Just record` or `Nothing` for malformed lines)
 - Uses `mapMaybe` to skip malformed lines silently
 - **FP Concepts**: `Maybe` monad, do-notation, `mapMaybe`, pattern matching
 
-#### 4. [Preprocessing.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/Preprocessing.hs) — Data Filtering & Selection
+#### 4. [Preprocessing.hs](src/Preprocessing.hs) — Data Filtering & Selection
 - Pure filter functions using **higher-order functions**:
   - `filterByCity`, `filterByYear`, `filterByContinent`, `filterByMode`, `filterByYearRange`
 - List extraction: `getCities`, `getYears`, `getContinents`, `getModes`
@@ -146,7 +196,7 @@ Traffic_Emission/
 - `normaliseShares` — Renormalises modal shares to sum to 100%
 - **FP Concepts**: Function composition (`.`), `filter`, `map`, point-free style
 
-#### 5. [EmissionCalculator.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/EmissionCalculator.hs) — Per-Record Emission Math
+#### 5. [EmissionCalculator.hs](src/EmissionCalculator.hs) — Per-Record Emission Math
 - `pkm :: TransportRecord -> Double` — Calculates **passenger-kilometres** per person per day:
   ```
   pkm = (modalShare / 100) × dailyTrips × avgTripKm
@@ -155,25 +205,25 @@ Traffic_Emission/
 - `dailyCO2PerCapita`, `dailyNOxPerCapita`, `dailyPM10PerCapita`, `dailyEnergyPerCapita` — Specific emission calculations using `emissionContribution`
 - **FP Concepts**: HOFs (functions as parameters), partial application, point-free style
 
-#### 6. [EmissionEngine.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/EmissionEngine.hs) — City-Level Emission Aggregation
+#### 6. [EmissionEngine.hs](src/EmissionEngine.hs) — City-Level Emission Aggregation
 - `sumEmission :: (TransportRecord -> Double) -> [TransportRecord] -> Double` — HOF that sums any emission function over a list of records
 - `cityTotalCO2`, `cityTotalNOx`, `cityTotalPM10`, `cityTotalEnergy` — Total emissions per day for a city
 - `modeEmissionShare` — What fraction of total CO2 is from a specific transport mode
 - `cityDailyCO2Tonnes` — Total daily CO2 for the whole city population (multiplies per-capita by population, converts to tonnes)
 - **FP Concepts**: HOFs, function composition, `sum . map`
 
-#### 7. [EnergyEngine.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/EnergyEngine.hs) — Energy Calculations
+#### 7. [EnergyEngine.hs](src/EnergyEngine.hs) — Energy Calculations
 - `energyUse :: TransportRecord -> Double` — Energy for one mode record
 - `totalEnergy :: [TransportRecord] -> Double` — Sum of energy across all modes
 - **FP Concepts**: Function composition (`sum . map`)
 
-#### 8. [CityAggregation.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/CityAggregation.hs) — City-Year Aggregation
+#### 8. [CityAggregation.hs](src/CityAggregation.hs) — City-Year Aggregation
 - `aggregateCity :: [TransportRecord] -> Maybe CityMetrics` — Takes all transport records for a single city-year and produces one `CityMetrics` summary
 - `aggregateAll :: [TransportRecord] -> [CityMetrics]` — Aggregates **all** city-year combinations in the dataset
 - `cityYearPairs` — Extracts all unique (city, year) pairs
 - **FP Concepts**: `Maybe` for safe handling of empty lists, list comprehensions, `map`, `filter`
 
-#### 9. [Statistics.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/Statistics.hs) — Statistical Functions ⭐ (Contains Linear Regression)
+#### 9. [Statistics.hs](src/Statistics.hs) — Statistical Functions ⭐ (Contains Linear Regression)
 - `computeStats :: [Double] -> Stats` — Computes mean, standard deviation, min, max, median
 - `pearsonCorrelation :: [Double] -> [Double] -> Double` — Pearson R correlation coefficient
 - **`linearRegression :: [Double] -> [Double] -> (Double, Double)`** — **OLS (Ordinary Least Squares) linear regression** implemented from scratch (no library!):
@@ -181,18 +231,18 @@ Traffic_Emission/
   slope = Σ[(xi - x̄)(yi - ȳ)] / Σ[(xi - x̄)²]
   intercept = ȳ - slope × x̄
   ```
-  Returns [(intercept, slope)](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/scotty-web/static/dashboard.html#1853-1875)
+  Returns [(intercept, slope)](scotty-web/static/dashboard.html#1853-1875)
 - `zScore` — Calculates Z-score of a value relative to a Stats distribution
 - **FP Concepts**: List comprehensions, `zip`, `sum`, safe division
 
-#### 10. [Sensitivity.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/Sensitivity.hs) — Sensitivity & Elasticity Analysis
+#### 10. [Sensitivity.hs](src/Sensitivity.hs) — Sensitivity & Elasticity Analysis
 - `modalShareSensitivity` — Perturbs a mode's share by +Δ percentage points and measures how CO2 changes
 - `efSensitivity` — Perturbs emission factors by a relative percentage and measures CO2 change
-- `elasticity` — Calculates dimensionless elasticity: [(dOutput/Output) / (dInput/Input)](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/scotty-web/static/dashboard.html#1853-1875)
+- `elasticity` — Calculates dimensionless elasticity: [(dOutput/Output) / (dInput/Input)](scotty-web/static/dashboard.html#1853-1875)
 - `runAllSensitivities` — Runs both analyses for all modes (7 modal share + 3 EF tests = 10 results per city-year)
 - **FP Concepts**: HOFs, list comprehensions using `[Car .. Bicycle]` enum range, pattern matching
 
-#### 11. [PolicyModel.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/PolicyModel.hs) — Policy Scenario Simulation
+#### 11. [PolicyModel.hs](src/PolicyModel.hs) — Policy Scenario Simulation
 - `applyScenario` — Takes a PolicyScenario and applies its modal share shifts to records, then renormalises
 - `runScenarioForCity` — Applies a scenario to a specific city-year and computes base vs new CO2/energy
 - `predefinedScenarios` — 5 built-in policy scenarios:
@@ -203,20 +253,20 @@ Traffic_Emission/
   5. **Zero Car City** — -20% car, +10% rail, +10% EV
 - **FP Concepts**: `foldl'` for strict left fold, HOFs, record update syntax
 
-#### 12. [Simulation.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/Simulation.hs) — Simulation Runner
+#### 12. [Simulation.hs](src/Simulation.hs) — Simulation Runner
 - `simulateCityScenarios` — Runs all 5 scenarios for one city-year
 - `simulateAllCities` — Runs all 5 scenarios for **every** city-year combination
 - `bestScenarioPerCity` — Finds the scenario with the highest CO2 reduction per city
 - **FP Concepts**: List comprehensions, `minimumBy`, `comparing`
 
-#### 13. [TrendAnalysis.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/TrendAnalysis.hs) — Trend Analysis
+#### 13. [TrendAnalysis.hs](src/TrendAnalysis.hs) — Trend Analysis
 - `co2Trend`, `energyTrend` — Extract CO2/energy trend points for a city over time
 - `modalShareTrend` — Track how a specific mode's share changes over years
-- `trendSlope` — Uses [linearRegression](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/scotty-web/static/dashboard.html#1667-1674) from Statistics.hs to calculate the **OLS slope** of a trend (units per year)
+- `trendSlope` — Uses [linearRegression](scotty-web/static/dashboard.html#1667-1674) from Statistics.hs to calculate the **OLS slope** of a trend (units per year)
 - `allCityTrends` — Summarises CO2 trends for all cities: (city, slope, 2015 value, 2020 value)
 - **FP Concepts**: List comprehensions, `sortBy`, `comparing`, function composition
 
-#### 14. [ModeAnalysis.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/ModeAnalysis.hs) — Modal Share Analysis
+#### 14. [ModeAnalysis.hs](src/ModeAnalysis.hs) — Modal Share Analysis
 - `modeShareMatrix` — Modal share for every mode in a city-year
 - `modeShifts` — How modal shares changed between two years for a city
 - `dominantMode` — Which mode has the highest share
@@ -224,7 +274,7 @@ Traffic_Emission/
 - `modeEmissionBreakdown` — CO2 breakdown by mode with percentages
 - **FP Concepts**: `maximumBy`, `comparing`, list comprehensions, `lookup`
 
-#### 15. [Ranking.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/Ranking.hs) — City Rankings
+#### 15. [Ranking.hs](src/Ranking.hs) — City Rankings
 - `rankBy` — Generic ranking HOF that sorts by any metric
 - `rankByCO2` — Rank by lowest CO2 (lower is better)
 - `rankByLowCarbon` — Rank by highest green share (higher is better)
@@ -232,14 +282,14 @@ Traffic_Emission/
 - `rankByEnergy` — Rank by lowest energy consumption
 - **FP Concepts**: HOFs, `zipWith`, `sortBy`, `comparing`, `negate` for reverse sorting
 
-#### 16. [Analysis.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/Analysis.hs) — High-Level Reports
+#### 16. [Analysis.hs](src/Analysis.hs) — High-Level Reports
 - `fullCityReport` — Deep-dive into a single city-year: metrics + emission breakdown
 - `globalSummary` — Global statistical summary (stats for CO2, energy, low-carbon share)
 - `continentSummary` — Average metrics per continent
 - `correlationReport` — Pearson correlations: car share vs CO2, rail share vs CO2, etc.
 - **FP Concepts**: `Maybe` for safe report generation, `groupBy`, `sortBy`
 
-#### 17. [Models.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/Models.hs) — Composable Emission Models ⭐ (Advanced FP)
+#### 17. [Models.hs](src/Models.hs) — Composable Emission Models ⭐ (Advanced FP)
 - `EmissionModel` — A **newtype wrapper** around `[TransportRecord] -> Double`, representing an emission model as a function
 - `linearModel` — Sum of emissions (simplest model)
 - `weightedModel` — Each mode's emission is weighted by a mode-specific factor
@@ -249,7 +299,7 @@ Traffic_Emission/
 - **Monoid instance** — `mempty` is a model that always returns 0
 - **FP Concepts**: `newtype`, typeclasses (`Semigroup`, `Monoid`), HOFs, function-as-data, composition of computation
 
-#### 18. [JsonExport.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/JsonExport.hs) — JSON Export Engine
+#### 18. [JsonExport.hs](src/JsonExport.hs) — JSON Export Engine
 - `exportAllJson` — Exports **11 JSON files** to a directory:
   1. `city_metrics.json`, `mode_shares.json`, `emission_breakdown.json`
   2. `trends.json`, `sensitivity.json`, `scenarios.json`
@@ -260,40 +310,40 @@ Traffic_Emission/
 
 ---
 
-### [app/Main.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/app/Main.hs) — CLI Entry Point
+### [app/Main.hs](app/Main.hs) — CLI Entry Point
 - The **main** function: loads the dataset, checks command-line arguments
-- If no arguments → launches **interactive menu** (from [Menu.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/cli/Menu.hs))
+- If no arguments → launches **interactive menu** (from [Menu.hs](cli/Menu.hs))
 - If arguments given → parses them and runs the corresponding CLI command
-- `extractCsvPath` — Checks if the last argument is a [.csv](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/data/eu_transport.csv) file to override the default data path
+- `extractCsvPath` — Checks if the last argument is a [.csv](data/eu_transport.csv) file to override the default data path
 
-### [cli/CLI.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/cli/CLI.hs) — Command Parser & Runner
+### [cli/CLI.hs](cli/CLI.hs) — Command Parser & Runner
 - Defines `CLICommand` ADT with 13 commands (cities, city, global, continent, rank, sensitivity, etc.)
 - `parseArgs` — Pattern matches on command-line strings to produce a `CLICommand`
 - `runCLI` — Executes each command by calling the appropriate library functions and printing results
 - Includes table formatting utilities (`tableFormat`, `pad`, `transpose'`)
 
-### [cli/Menu.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/cli/Menu.hs) — Interactive Menu
+### [cli/Menu.hs](cli/Menu.hs) — Interactive Menu
 - `runMenu` — Launches an interactive terminal menu with numbered options
 - Sub-menus for: Rankings, City Deep-Dive, Scenario Simulation
 - `cityMenu` — Lists all cities, lets user pick one and a year
 - `cityDeepDive` — Full report, sensitivity, or scenarios for a chosen city-year
 
-### [csvtojson/Main.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/csvtojson/Main.hs) — CSV to JSON Converter
+### [csvtojson/Main.hs](csvtojson/Main.hs) — CSV to JSON Converter
 - A standalone Haskell executable that uses the **Aeson** (JSON) and **Cassava** (CSV) libraries
-- Reads [data/eu_transport.csv](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/data/eu_transport.csv) and writes `data/jsonfile/eu_transport.json`
+- Reads [data/eu_transport.csv](data/eu_transport.csv) and writes `data/jsonfile/eu_transport.json`
 - Converts each CSV row into a JSON object using the header names as keys
 
 ---
 
 ### `scotty-web/` — Web Server
 
-#### [scotty-web/app/Web.hs](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/scotty-web/app/Web.hs) — The Scotty Web Server
+#### [scotty-web/app/Web.hs](scotty-web/app/Web.hs) — The Scotty Web Server
 - Starts a **Scotty HTTP server** on a configurable port (default 3000, reads `PORT` env var)
 - Routes:
-  - `GET /` → serves [static/index.html](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/scotty-web/static/index.html) (landing page)
+  - `GET /` → serves [static/index.html](scotty-web/static/index.html) (landing page)
   - `GET /sign.html` → sign in page
   - `GET /dashboard.html` → main dashboard
-  - **Dynamically discovers** all [.json](file:///c:/Main/College/College_Stuff/SEM-4/PFL/Traffic_Emission/src/package.json) files in `static/` and creates routes for each one
+  - **Dynamically discovers** all [.json](src/package.json) files in `static/` and creates routes for each one
   - `GET /analysis` and `GET /api/analysis` → analysis.json
 - Also includes a `csvToJson` utility function for converting CSV data to JSON on-the-fly
 - Sets CORS headers (`Access-Control-Allow-Origin: *`)
@@ -327,9 +377,14 @@ Traffic_Emission/
 | `dataset_description.md` | Description of the CSV dataset schema and fields |
 | `formulas.md` | All mathematical formulas used (PKM, CO2, elasticity, OLS regression, etc.) |
 
----
+<a id="-3-how-everything-connects--major-parts"></a>
 
-## 🔗 3. How Everything Connects — Major Parts
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-03.svg">
+    <img src=".github/readme/light/h-03.svg" alt="3. How Everything Connects — Major Parts" width="100%">
+  </picture>
+</p>
 
 ### 3.1 Backend — Haskell (.hs files)
 
@@ -423,9 +478,14 @@ CMD sh -c "sed s/NGINX_PORT/$PORT/g ... && nginx -g 'daemon off;'"
 - The JSON data files are also hosted alongside the HTML
 - This is why `landing.html` was renamed to `index.html` — GitHub Pages requires `index.html` as the root file
 
----
+<a id="-4-how-the-ai-features-work"></a>
 
-## 🤖 4. How the AI Features Work
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-04.svg">
+    <img src=".github/readme/light/h-04.svg" alt="4. How the AI Features Work" width="100%">
+  </picture>
+</p>
 
 ### 4.1 Linear Regression (Forecasting) — Where & How
 
@@ -530,9 +590,14 @@ The AI doesn't have prior knowledge about your specific dataset. Instead, at **q
 > [!TIP]
 > The key innovation is **payload injection** — the entire dataset is compressed and embedded in the LLM's system prompt at query time, so the AI is forced to answer from actual data, eliminating hallucinations.
 
----
+<a id="-5-speaker-notes-for-presentation-slides"></a>
 
-## 🎤 5. Speaker Notes for Presentation Slides
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-05.svg">
+    <img src=".github/readme/light/h-05.svg" alt="5. Speaker Notes for Presentation Slides" width="100%">
+  </picture>
+</p>
 
 Below are clear, easy-to-deliver speaker notes for each slide visible in your attached image.
 
@@ -592,9 +657,14 @@ Below are clear, easy-to-deliver speaker notes for each slide visible in your at
 >
 > "Our project references six key sources. The International Energy Agency's 2023 CO2 Emissions report provided the foundational data context. The Creutzig et al. paper from the Annual Review of Environment and Resources informed our understanding of climate change mitigation through transport modal shifts. We used the official Scotty Web Framework documentation from Hackage for building our Haskell backend server. Chart.js documentation guided our frontend visualizations. Meta AI's documentation for Llama 3 informed our AI chatbot integration. And finally, the Groq API documentation helped us configure the inference endpoint for real-time AI responses."
 
----
+<a id="-6-common-viva-questions--answers"></a>
 
-## ❓ 6. Common Viva Questions & Answers
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/h-06.svg">
+    <img src=".github/readme/light/h-06.svg" alt="6. Common Viva Questions &amp; Answers" width="100%">
+  </picture>
+</p>
 
 ### Q: Why Haskell? Why not Python or JavaScript for the backend?
 **A:** Haskell is a purely functional language with strong static typing. This means:
