@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-Haskell engine and web dashboard for city transport emissions. This page is the full project explanation, with speaker notes and viva answers.
+I built TransportSense with Ganath Avinash and Lohith Krishnan for our Principles of Functional Languages course: a Haskell engine and web dashboard for city transport emissions. This page is our full project explanation, with speaker notes and viva answers.
 
 <p align="center">
   <picture>
@@ -439,7 +439,7 @@ graph TD
 
 #### What is Docker?
 - Docker is a **containerization** tool. Think of it as a lightweight virtual machine that packages your app + all its dependencies into a single "container" that runs identically everywhere.
-- **Why use it?** So the app works the same on your laptop, your teammate's laptop, and the production server — no "it works on my machine" problems.
+- **Why use it?** So the app works the same on my laptop, my teammates' laptops, and the production server — no "it works on my machine" problems.
 
 #### What the Dockerfile Does:
 ```dockerfile
@@ -466,7 +466,7 @@ CMD sh -c "sed s/NGINX_PORT/$PORT/g ... && nginx -g 'daemon off;'"
 
 #### What is Railway?
 - Railway is a **cloud deployment platform** (like Heroku or Vercel) that:
-  1. Connects to your GitHub repo
+  1. Connects to our GitHub repo
   2. Detects the Dockerfile
   3. Builds the Docker image in the cloud
   4. Deploys it and gives you a **live URL** (e.g., `https://transportsense.up.railway.app`)
@@ -539,7 +539,7 @@ User Question → Frontend JS → Build System Prompt + Compressed Dataset Paylo
 
 **Key: Context-Grounded AI (No Hallucinations)**
 
-The AI doesn't have prior knowledge about your specific dataset. Instead, at **query time**, the frontend:
+The AI doesn't have prior knowledge about our specific dataset. Instead, at **query time**, the frontend:
 
 1. **Compresses the entire dataset** into a single string:
    ```javascript
@@ -599,7 +599,7 @@ The AI doesn't have prior knowledge about your specific dataset. Instead, at **q
   </picture>
 </p>
 
-Below are clear, easy-to-deliver speaker notes for each slide visible in your attached image.
+These are our speaker notes for each slide.
 
 ---
 
@@ -754,3 +754,10 @@ No server call is needed — it's 100% client-side.
 9. `continent_summary.json` — Per-continent averages
 10. `correlations.json` — Pearson correlations
 11. `mode_shifts.json` — How modal shares changed 2015→2020
+
+---
+
+<p align="center">
+  Built by me, <a href="https://github.com/Kavin-JS">Kavin J S</a> with Ganath Avinash and Lohith Krishnan.<br>
+  <a href="https://kavinjs.me">Portfolio</a> · <a href="https://www.linkedin.com/in/kavinjs/">LinkedIn</a> · <a href="https://leetcode.com/u/kavinjs/">LeetCode</a> · <a href="mailto:kavinjs.dev@gmail.com">Email</a>
+</p>
