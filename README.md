@@ -758,6 +758,6 @@ No server call is needed — it's 100% client-side.
 ---
 
 <p align="center">
-  Next stop: <a href="https://github.com/Kavin-JS">Kavin J S</a>, Ganath Avinash and Lohith Krishnan. Mind the monads.<br>
+  Next stop: a group project by <a href="https://github.com/Kavin-JS">Kavin J S</a> et al. Mind the monads.<br>
   <a href="https://kavinjs.me">Portfolio</a> · <a href="https://www.linkedin.com/in/kavinjs/">LinkedIn</a> · <a href="https://leetcode.com/u/kavinjs/">LeetCode</a> · <a href="mailto:kavinjs.dev@gmail.com">Email</a>
 </p>
