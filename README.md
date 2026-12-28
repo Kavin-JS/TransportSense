@@ -15,6 +15,13 @@ I built TransportSense with Ganath Avinash and Lohith Krishnan for our Principle
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="Global statistics page of the dashboard" width="49%">
+  <img src="docs/screenshots/landing.png" alt="Landing page" width="49%">
+</p>
+
+<p align="center"><sub>The dashboard and the landing page.</sub></p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/dark/card-1.svg">
     <img src=".github/readme/light/card-1.svg" alt="Emission engine: Per-record CO₂, NOx and PM10 maths, aggregated by city and year." width="49%">
